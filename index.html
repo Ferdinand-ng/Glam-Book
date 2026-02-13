@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamBook | Find & Book Professional Makeup Artists</title>
+    <meta name="description" content="GlamBook is a location-based booking platform for makeup artists. Search for MUAs near you, view profiles, ratings, prices, and book appointments including emergency or same-day glam.">
+    <meta name="keywords" content="makeup artist booking, MUA, beauty services, emergency glam, same-day makeup, beauty appointments">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'glam-pink': '#FF69B4',
+                        'glam-purple': '#8A2BE2',
+                        'glam-gold': '#FFD700',
+                        'glam-dark': '#2D1B69',
+                        'glam-light': '#FFF5F7'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'playfair': ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF69B4;
+            border-radius: 4px;
+        }
+        .star-rating {
+            color: #FFD700;
+        }
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .available {
+            background-color: #10B981;
+        }
+        .limited {
+            background-color: #F59E0B;
+        }
+        .unavailable {
+            background-color: #EF4444;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-glam-light font-poppins">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-r from-glam-pink to-glam-purple rounded-lg flex items-center justify-center">
+                        <i class="fas fa-crown text-white text-xl"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-2xl font-bold text-glam-dark font-playfair">Glam<span class="text-glam-pink">Book</span></h1>
+                        <p class="text-xs text-gray-500">Book Your Glam, Stress-Free</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="javascript:void(0);" onclick="showSection('home')" class="text-glam-dark hover:text-glam-pink font-medium transition-colors">Home</a>
+                    <a href="javascript:void(0);" onclick="showSection('search')" class="text-glam-dark hover:text-glam-pink font-medium transition-colors">Find MUAs</a>
+                    <a href="javascript:void(0);" onclick="showSection('emergency')" class="text-glam-dark hover:text-glam-pink font-medium transition-colors">Emergency Glam</a>
+                    <a href="javascript:void(0);" onclick="showSection('for-artists')" class="text-glam-dark hover:text-glam-pink font-medium transition-colors">For Artists</a>
+                </nav>
+                
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="showSection('login')" class="hidden md:inline-block px-4 py-2 text-glam-dark hover:text-glam-pink font-medium">Log In</button>
+                    <button onclick="showSection('signup')" class="bg-gradient-to-r from-glam-pink to-glam-purple text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition-shadow">Sign Up</button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="md:hidden text-glam-dark">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="javascript:void(0);" onclick="showSection('home')" class="text-glam-dark hover:text-glam-pink font-medium py-2">Home</a>
+                    <a href="javascript:void(0);" onclick="showSection('search')" class="text-glam-dark hover:text-glam-pink font-medium py-2">Find MUAs</a>
+                    <a href="javascript:void(0);" onclick="showSection('emergency')" class="text-glam-dark hover:text-glam-pink font-medium py-2">Emergency Glam</a>
+                    <a href="javascript:void(0);" onclick="showSection('for-artists')" class="text-glam-dark hover:text-glam-pink font-medium py-2">For Artists</a>
+                    <div class="border-t pt-4">
+                        <button onclick="showSection('login')" class="w-full text-left text-glam-dark hover:text-glam-pink font-medium py-2">Log In</button>
+                        <button onclick="showSection('signup')" class="w-full bg-gradient-to-r from-glam-pink to-glam-purple text-white px-6 py-2 rounded-full font-medium mt-2">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Sections -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="container mx-auto px-4 py-12 animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-glam-dark font-playfair mb-6">
+                        Find Your Perfect <span class="text-glam-pink">Makeup Artist</span> Near You
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Stop searching tirelessly on IG and TikTok. GlamBook connects you with trusted, verified makeup artists in your area with transparent pricing, real ratings, and secure booking.
+                    </p>
+                    
+                    <!-- Search Box -->
+                    <div class="bg-white rounded-2xl shadow-xl p-6 mb-8">
+                        <h3 class="text-xl font-bold text-glam-dark mb-4">Find Your Glam Artist</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Location</label>
+                                <div class="relative">
+                                    <i class="fas fa-map-marker-alt absolute left-3 top-3 text-glam-pink"></i>
+                                    <input type="text" id="locationInput" placeholder="Enter city or zip code" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink focus:border-transparent">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Date</label>
+                                <div class="relative">
+                                    <i class="fas fa-calendar-alt absolute left-3 top-3 text-glam-pink"></i>
+                                    <input type="date" id="dateInput" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink focus:border-transparent">
+                                </div>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="searchMUAs()" class="w-full bg-gradient-to-r from-glam-pink to-glam-purple text-white py-3 rounded-lg font-medium hover:shadow-lg transition-shadow">
+                                    Search MUAs
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <button onclick="showSection('emergency')" class="text-glam-pink font-medium hover:underline">
+                                <i class="fas fa-bolt mr-2"></i>Need emergency or same-day glam?
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex justify-between max-w-md">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-glam-dark">500+</div>
+                            <div class="text-gray-600">Verified Artists</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-glam-dark">4.8★</div>
+                            <div class="text-gray-600">Average Rating</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-glam-dark">24/7</div>
+                            <div class="text-gray-600">Booking Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image -->
+                <div class="hidden lg:block">
+                    <div class="relative">
+                        <div class="bg-gradient-to-r from-glam-pink to-glam-purple rounded-3xl w-full h-96"></div>
+                        <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-2xl p-6 w-80">
+                            <div class="flex items-center mb-4">
+                                <img src="https://picsum.photos/60?random=101" alt="Makeup artist profile" class="w-16 h-16 rounded-full border-4 border-white shadow-lg">
+                                <div class="ml-4">
+                                    <div class="font-bold text-glam-dark">Jessica Williams</div>
+                                    <div class="flex items-center">
+                                        <div class="star-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                        <span class="ml-2 text-gray-600 text-sm">4.7 (128 reviews)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-gray-600 text-sm mb-4">Specializes in bridal, editorial, and special occasion makeup</div>
+                            <div class="flex justify-between items-center">
+                                <div class="font-bold text-glam-dark text-xl">$120+</div>
+                                <span class="availability-dot available"></span>
+                                <span class="text-green-600 text-sm">Available Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section id="search" class="hidden container mx-auto px-4 py-12 animate-fade-in">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-glam-dark font-playfair">Makeup Artists Near You</h2>
+                    <p class="text-gray-600">Filter by location, price, rating, and availability</p>
+                </div>
+                <div class="flex space-x-4">
+                    <select class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                        <option>Sort by: Recommended</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Rating: Highest First</option>
+                        <option>Availability: Soonest</option>
+                    </select>
+                    <button class="border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50">
+                        <i class="fas fa-sliders-h"></i> Filters
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-xl shadow-sm p-4 mb-8">
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center">
+                        <span class="text-gray-700 mr-2">Location:</span>
+                        <span class="bg-glam-light text-glam-dark px-3 py-1 rounded-full">New York, NY</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-700 mr-2">Price:</span>
+                        <span class="bg-glam-light text-glam-dark px-3 py-1 rounded-full">$50 - $200</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-700 mr-2">Rating:</span>
+                        <span class="bg-glam-light text-glam-dark px-3 py-1 rounded-full">4.0+ stars</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-700 mr-2">Availability:</span>
+                        <span class="bg-glam-light text-glam-dark px-3 py-1 rounded-full">This Week</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MUA Cards Grid -->
+            <div id="muaResults" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- MUA cards will be dynamically generated here -->
+            </div>
+            
+            <!-- Load More -->
+            <div class="text-center mt-12">
+                <button onclick="loadMoreMUAs()" class="bg-white border border-glam-pink text-glam-pink px-8 py-3 rounded-full font-medium hover:bg-glam-light transition-colors">
+                    Load More Artists
+                </button>
+            </div>
+        </section>
+
+        <!-- Emergency Glam Section -->
+        <section id="emergency" class="hidden container mx-auto px-4 py-12 animate-fade-in">
+            <div class="bg-gradient-to-r from-glam-pink to-glam-purple rounded-3xl p-8 md:p-12 text-white">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold font-playfair mb-6">Emergency & Same-Day Glam</h2>
+                        <p class="text-lg mb-8 opacity-90">
+                            Last-minute event? Surprise occasion? We've got you covered! Book same-day makeup services with trusted artists available right now in your area.
+                        </p>
+                        <div class="mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-white text-glam-pink rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold">Instant Booking</div>
+                                    <div class="opacity-80">Book artists available within 4 hours</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 bg-white text-glam-pink rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold">Verified & Insured</div>
+                                    <div class="opacity-80">All emergency artists are vetted and insured</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-white text-glam-pink rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold">Transparent Pricing</div>
+                                    <div class="opacity-80">No hidden fees, clear emergency rates</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 text-glam-dark">
+                        <h3 class="text-xl font-bold mb-4">Book Emergency Glam Now</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Location</label>
+                                <input type="text" placeholder="Where do you need the service?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Service Time</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                                    <option>ASAP (Within 4 hours)</option>
+                                    <option>Today Evening (5-9 PM)</option>
+                                    <option>Tomorrow Morning</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Service Type</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                                    <option>Full Face Makeup</option>
+                                    <option>Bridal / Special Event</option>
+                                    <option>Editorial / Photo Shoot</option>
+                                    <option>Hair & Makeup Combo</option>
+                                </select>
+                            </div>
+                            <button class="w-full bg-gradient-to-r from-glam-pink to-glam-purple text-white py-3 rounded-lg font-bold hover:shadow-lg transition-shadow">
+                                Find Available Artists Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Available Emergency Artists -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold text-glam-dark mb-6">Artists Available Right Now</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="emergencyArtists">
+                    <!-- Emergency artists will be dynamically generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- For Artists Section -->
+        <section id="for-artists" class="hidden container mx-auto px-4 py-12 animate-fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-glam-dark font-playfair mb-4">For Makeup Artists</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    Grow your business with serious, confirmed bookings. Join thousands of artists who use GlamBook to connect with clients, manage appointments, and get paid securely.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <!-- Benefits -->
+                <div>
+                    <h3 class="text-2xl font-bold text-glam-dark mb-8">Why Join GlamBook?</h3>
+                    <div class="space-y-8">
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-glam-light rounded-full flex items-center justify-center mr-6">
+                                <i class="fas fa-calendar-check text-glam-pink text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-glam-dark mb-2">Confirmed Bookings</h4>
+                                <p class="text-gray-600">Get serious clients with confirmed appointments and secure payments. No more last-minute cancellations or no-shows.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-glam-light rounded-full flex items-center justify-center mr-6">
+                                <i class="fas fa-chart-line text-glam-pink text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-glam-dark mb-2">Grow Your Business</h4>
+                                <p class="text-gray-600">Reach new clients in your area, set your own rates, and build your reputation with verified reviews.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="w-12 h-12 bg-glam-light rounded-full flex items-center justify-center mr-6">
+                                <i class="fas fa-lock text-glam-pink text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-glam-dark mb-2">Secure Payments</h4>
+                                <p class="text-gray-600">Get paid on time with our secure payment system. No chasing invoices or dealing with payment issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Signup Form -->
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-glam-dark mb-6">Join GlamBook Today</h3>
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Location</label>
+                            <input type="text" placeholder="City, State" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Specialization</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                                <option>Select your specialization</option>
+                                <option>Bridal Makeup</option>
+                                <option>Editorial / Fashion</option>
+                                <option>Special Events</option>
+                                <option>Everyday / Natural</option>
+                                <option>All of the above</option>
+                            </select>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-glam-pink to-glam-purple text-white py-3 rounded-lg font-bold hover:shadow-lg transition-shadow">
+                            Apply to Join as an Artist
+                        </button>
+                        <p class="text-gray-500 text-sm text-center">
+                            By applying, you agree to our <a href="javascript:void(0);" class="text-glam-pink hover:underline">Artist Agreement</a> and <a href="javascript:void(0);" class="text-glam-pink hover:underline">Privacy Policy</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Success Stories -->
+            <div class="bg-glam-light rounded-3xl p-8 md:p-12">
+                <h3 class="text-2xl font-bold text-glam-dark mb-8 text-center">Success Stories</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/60?random=201" alt="Artist success story" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <div class="font-bold">Maria Rodriguez</div>
+                                <div class="text-gray-600">Los Angeles, CA</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"GlamBook helped me double my bookings in just 3 months. The quality of clients is so much better than Instagram!"</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/60?random=202" alt="Artist success story" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <div class="font-bold">James Wilson</div>
+                                <div class="text-gray-600">Chicago, IL</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"As a male MUA, finding consistent work was tough. GlamBook gave me a professional platform that clients trust."</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/60?random=203" alt="Artist success story" class="w-16 h-16 rounded-full">
+                            <div class="ml-4">
+                                <div class="font-bold">Sophie Chen</div>
+                                <div class="text-gray-600">New York, NY</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"The emergency booking feature keeps my calendar full. I love getting same-day requests from serious clients."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Signup Modal -->
+        <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full animate-fade-in">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="text-2xl font-bold text-glam-dark">Welcome Back</h3>
+                        <button onclick="hideLoginModal()" class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-glam-pink">
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="remember" class="mr-2">
+                                <label for="remember" class="text-gray-700 text-sm">Remember me</label>
+                            </div>
+                            <a href="javascript:void(0);" class="text-glam-pink text-sm hover:underline">Forgot password?</a>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-glam-pink to-glam-purple text-white py-3 rounded-lg font-bold hover:shadow-lg transition-shadow">
+                            Sign In
+                        </button>
+                        <div class="text-center text-gray-600 text-sm">
+                            Don't have an account? <a href="javascript:void(0);" onclick="showSection('signup')" class="text-glam-pink font-medium hover:underline">Sign up</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-glam-dark text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-r from-glam-pink to-glam-purple rounded-lg flex items-center justify-center">
+                            <i class="fas fa-crown text-white text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h2 class="text-2xl font-bold font-playfair">Glam<span class="text-glam-pink">Book</span></h2>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Your trusted platform for booking professional makeup artists. Transparent pricing, verified artists, secure bookings.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="javascript:void(0);" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-glam-pink transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-glam-pink transition-colors">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-glam-pink transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-glam-pink transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">For Clients</h4>
+                    <ul class="space-y-4">
+                        <li><a href="javascript:void(0);" onclick="showSection('search')" class="text-gray-300 hover:text-white hover:underline">Find Makeup Artists</a></li>
+                        <li><a href="javascript:void(0);" onclick="showSection('emergency')" class="text-gray-300 hover:text-white hover:underline">Emergency Glam</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">How It Works</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Pricing</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Gift Cards</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">For Artists</h4>
+                    <ul class="space-y-4">
+                        <li><a href="javascript:void(0);" onclick="showSection('for-artists')" class="text-gray-300 hover:text-white hover:underline">Join as Artist</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Artist Resources</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Success Stories</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Artist Agreement</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Support Center</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">About Us</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Careers</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Blog</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Press</a></li>
+                        <li><a href="javascript:void(0);" class="text-gray-300 hover:text-white hover:underline">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                        © 2023 GlamBook. All rights reserved.
+                    </div>
+                    <div class="flex space-x-8">
+                        <a href="javascript:void(0);" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                        <a href="javascript:void(0);" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                        <a href="javascript:void(0);" class="text-gray-400 hover:text-white text-sm">Cookie Policy</a>
+                        <a href="javascript:void(0);" class="text-gray-400 hover:text-white text-sm">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl border-t z-50 p-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 md:mr-8">
+                    <p class="text-gray-700">
+                        We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. 
+                        <a href="javascript:void(0);" class="text-glam-pink hover:underline">Learn more</a>
+                    </p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="hideCookieConsent()" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-full hover:bg-gray-50">
+                        Decline
+                    </button>
+                    <button onclick="acceptCookies()" class="px-6 py-2 bg-glam-pink text-white rounded-full hover:bg-pink-600">
+                        Accept Cookies
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Define data at the beginning
+        const makeupArtists = [
+            {
+                id: 1,
+                name: "Jessica Williams",
+                location: "Manhattan, NY",
+                rating: 4.7,
+                reviewCount: 128,
+                price: 120,
+                availability: "available",
+                specialties: ["Bridal", "Editorial", "Special Events"],
+                imageId: 1,
+                description: "Award-winning makeup artist with 8 years of experience specializing in bridal and editorial makeup."
+            },
+            {
+                id: 2,
+                name: "Maria Rodriguez",
+                location: "Brooklyn, NY",
+                rating: 4.9,
+                reviewCount: 245,
+                price: 95,
+                availability: "limited",
+                specialties: ["Everyday", "Special Events", "Airbrush"],
+                imageId: 2,
+                description: "Specializes in natural, everyday looks and flawless airbrush application for all skin types."
+            },
+            {
+                id: 3,
+                name: "Sophie Chen",
+                location: "Queens, NY",
+                rating: 4.5,
+                reviewCount: 89,
+                price: 150,
+                availability: "available",
+                specialties: ["Editorial", "High Fashion", "Creative"],
+                imageId: 3,
+                description: "High fashion and editorial artist with work featured in Vogue and Harper's Bazaar."
+            },
+            {
+                id: 4,
+                name: "James Wilson",
+                location: "Bronx, NY",
+                rating: 4.8,
+                reviewCount: 167,
+                price: 110,
+                availability: "unavailable",
+                specialties: ["Bridal", "Special Events", "Men's Grooming"],
+                imageId: 4,
+                description: "Male makeup artist specializing in men's grooming, bridal parties, and special occasion makeup."
+            },
+            {
+                id: 5,
+                name: "Alexis Taylor",
+                location: "Williamsburg, NY",
+                rating: 4.6,
+                reviewCount: 76,
+                price: 85,
+                availability: "available",
+                specialties: ["Natural", "Everyday", "Quick Glam"],
+                imageId: 5,
+                description: "Perfect for quick glam sessions and natural everyday makeup with a focus on skincare."
+            },
+            {
+                id: 6,
+                name: "Priya Sharma",
+                location: "Jersey City, NJ",
+                rating: 4.9,
+                reviewCount: 201,
+                price: 135,
+                availability: "limited",
+                specialties: ["Bridal", "Indian Wedding", "Traditional"],
+                imageId: 6,
+                description: "Specialist in Indian and South Asian bridal makeup with traditional and modern techniques."
+            }
+        ];
+        
+        const emergencyArtists = [
+            {
+                id: 101,
+                name: "Emma Davis",
+                location: "Midtown, NY",
+                rating: 4.8,
+                responseTime: "1-2 hours",
+                price: 180,
+                availableNow: true,
+                imageId: 101
+            },
+            {
+                id: 102,
+                name: "Michael Brown",
+                location: "Upper East Side, NY",
+                rating: 4.7,
+                responseTime: "2-3 hours",
+                price: 160,
+                availableNow: true,
+                imageId: 102
+            },
+            {
+                id: 103,
+                name: "Olivia Martinez",
+                location: "Lower Manhattan, NY",
+                rating: 4.9,
+                responseTime: "< 1 hour",
+                price: 200,
+                availableNow: true,
+                imageId: 103
+            },
+            {
+                id: 104,
+                name: "David Kim",
+                location: "Long Island City, NY",
+                rating: 4.6,
+                responseTime: "3-4 hours",
+                price: 140,
+                availableNow: false,
+                imageId: 104
+            }
+        ];
+        
+        // DOM Elements
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const cookieConsent = document.getElementById('cookieConsent');
+        const muaResults = document.getElementById('muaResults');
+        const emergencyArtistsContainer = document.getElementById('emergencyArtists');
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMUAResults();
+            renderEmergencyArtists();
+            
+            // Show cookie consent after 2 seconds if not already accepted
+            setTimeout(() => {
+                if (!localStorage.getItem('cookiesAccepted')) {
+                    cookieConsent.classList.remove('hidden');
+                }
+            }, 2000);
+        });
+        
+        // Toggle mobile menu
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Show section function
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = ['home', 'search', 'emergency', 'for-artists', 'login', 'signup'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            
+            // Hide login modal if it's not the target
+            if (sectionId !== 'login') {
+                document.getElementById('loginModal').classList.add('hidden');
+            }
+            
+            // Show selected section
+            if (sectionId === 'login') {
+                document.getElementById('loginModal').classList.remove('hidden');
+            } else if (sectionId === 'signup') {
+                // For demo, just show the for-artists section which has signup
+                document.getElementById('for-artists').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+            
+            // Close mobile menu if open
+            mobileMenu.classList.add('hidden');
+        }
+        
+        // Hide login modal
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+        
+        // Cookie functions
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            cookieConsent.classList.add('hidden');
+        }
+        
+        function hideCookieConsent() {
+            cookieConsent.classList.add('hidden');
+        }
+        
+        // Search function
+        function searchMUAs() {
+            const location = document.getElementById('locationInput').value;
+            const date = document.getElementById('dateInput').value;
+            
+            if (!location) {
+                alert("Please enter a location to search for makeup artists.");
+                return;
+            }
+            
+            showSection('search');
+            
+            // In a real app, this would make an API call with the location and date
+            // For demo, we'll just show all artists with a filter message
+            renderMUAResults();
+            
+            // Show a notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-up';
+            notification.innerHTML = `Searching for artists in ${location || "your area"}${date ? ` on ${date}` : ""}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Render MUA results
+        function renderMUAResults() {
+            if (!muaResults) return;
+            
+            muaResults.innerHTML = '';
+            
+            makeupArtists.forEach(artist => {
+                // Create star rating HTML
+                let starsHtml = '';
+                const fullStars = Math.floor(artist.rating);
+                const hasHalfStar = artist.rating % 1 >= 0.5;
+                
+                for (let i = 0; i < fullStars; i++) {
+                    starsHtml += '<i class="fas fa-star"></i>';
+                }
+                
+                if (hasHalfStar) {
+                    starsHtml += '<i class="fas fa-star-half-alt"></i>';
+                }
+                
+                // Determine availability text and class
+                let availabilityText, availabilityClass;
+                switch(artist.availability) {
+                    case 'available':
+                        availabilityText = 'Available Today';
+                        availabilityClass = 'available';
+                        break;
+                    case 'limited':
+                        availabilityText = 'Limited Availability';
+                        availabilityClass = 'limited';
+                        break;
+                    case 'unavailable':
+                        availabilityText = 'Booked Today';
+                        availabilityClass = 'unavailable';
+                        break;
+                }
+                
+                // Create specialties HTML
+                const specialtiesHtml = artist.specialties.map(spec => 
+                    `<span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">${spec}</span>`
+                ).join('');
+                
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow';
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/300?random=${artist.imageId}" 
+                             alt="${artist.name} - Makeup Artist" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded-full shadow">
+                            <span class="font-bold text-glam-dark">$${artist.price}+</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-glam-dark">${artist.name}</h3>
+                                <div class="flex items-center text-gray-600 mt-1">
+                                    <i class="fas fa-map-marker-alt mr-2 text-glam-pink"></i>
+                                    ${artist.location}
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex items-center justify-end star-rating">
+                                    ${starsHtml}
+                                    <span class="ml-2 text-gray-600">${artist.rating}</span>
+                                </div>
+                                <div class="text-gray-500 text-sm mt-1">${artist.reviewCount} reviews</div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">${artist.description}</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${specialtiesHtml}
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <span class="availability-dot ${availabilityClass}"></span>
+                                <span class="text-gray-700">${availabilityText}</span>
+                            </div>
+                            <button onclick="bookArtist(${artist.id})" 
+                                    class="bg-gradient-to-r from-glam-pink to-glam-purple text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg transition-shadow">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                muaResults.appendChild(card);
+            });
+        }
+        
+        // Render emergency artists
+        function renderEmergencyArtists() {
+            if (!emergencyArtistsContainer) return;
+            
+            emergencyArtistsContainer.innerHTML = '';
+            
+            emergencyArtists.forEach(artist => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow';
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="https://picsum.photos/300/200?random=${artist.imageId}" 
+                             alt="${artist.name} - Emergency Makeup Artist" 
+                             class="w-full h-40 object-cover"
+                             loading="lazy">
+                        ${artist.availableNow ? 
+                            `<div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                AVAILABLE NOW
+                            </div>` : 
+                            `<div class="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                BOOKED
+                            </div>`
+                        }
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-glam-dark">${artist.name}</h3>
+                            <div class="text-glam-dark font-bold">$${artist.price}</div>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-2">
+                            <i class="fas fa-map-marker-alt mr-2 text-glam-pink text-sm"></i>
+                            ${artist.location}
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <div class="flex items-center star-rating mr-4">
+                                <i class="fas fa-star"></i>
+                                <span class="ml-1 text-gray-700">${artist.rating}</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-clock mr-2 text-glam-pink"></i>
+                                ${artist.responseTime}
+                            </div>
+                        </div>
+                        <button onclick="bookEmergencyArtist(${artist.id})" 
+                                class="w-full ${artist.availableNow ? 
+                                    'bg-gradient-to-r from-glam-pink to-glam-purple text-white' : 
+                                    'bg-gray-300 text-gray-500 cursor-not-allowed'} 
+                                py-2 rounded-lg font-medium">
+                            ${artist.availableNow ? 'Book Emergency Session' : 'Not Available'}
+                        </button>
+                    </div>
+                `;
+                
+                emergencyArtistsContainer.appendChild(card);
+            });
+        }
+        
+        // Load more MUAs (demo function)
+        function loadMoreMUAs() {
+            // In a real app, this would load more data from an API
+            // For demo, we'll just show a notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-glam-pink text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-up';
+            notification.innerHTML = 'Loading more artists...';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+                alert("In a real application, this would load more makeup artists from the server.");
+            }, 1500);
+        }
+        
+        // Book artist function
+        function bookArtist(artistId) {
+            const artist = makeupArtists.find(a => a.id === artistId);
+            if (artist) {
+                alert(`Booking ${artist.name} for $${artist.price}+ per session.\n\nIn a real application, this would open a booking form with calendar selection and payment options.`);
+            }
+        }
+        
+        // Book emergency artist function
+        function bookEmergencyArtist(artistId) {
+            const artist = emergencyArtists.find(a => a.id === artistId);
+            if (artist && artist.availableNow) {
+                alert(`Booking emergency session with ${artist.name} for $${artist.price}.\n\nEmergency booking confirmed! ${artist.name} will contact you within ${artist.responseTime}.`);
+            } else if (!artist.availableNow) {
+                alert(`${artist.name} is not available for emergency bookings right now. Please try another artist.`);
+            }
+        }
+    </script>
+</body>
+</html>
